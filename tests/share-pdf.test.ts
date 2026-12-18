@@ -35,9 +35,11 @@ describe('buildPdf', () => {
       { pageSize: 'a4', title: 'Test' }
     );
     expect(new TextDecoder().decode(bytes.slice(0, 5))).toBe('%PDF-');
-    const doc = await PDFDocument.load(bytes);
+    const doc = await PDFDocument.load(bytes, { updateMetadata: false });
     expect(doc.getPageCount()).toBe(2);
     expect(doc.getTitle()).toBe('Test');
+    expect(doc.getCreator()).toBe('Scanvelope');
+    expect(doc.getProducer()).toBe('Scanvelope (open source)');
     expect(doc.getPage(1).getWidth()).toBeGreaterThan(doc.getPage(1).getHeight()); // landscape scan → landscape page
   });
 

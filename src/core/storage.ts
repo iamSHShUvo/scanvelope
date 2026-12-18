@@ -10,7 +10,7 @@ export interface Settings {
   senderName: string;
 }
 
-const KEY = 'scansend:settings:v1';
+const KEY = 'scanvelope:settings:v1';
 
 export const DEFAULT_SETTINGS: Settings = {
   recipients: [],

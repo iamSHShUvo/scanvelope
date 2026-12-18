@@ -26,9 +26,9 @@ const SIZES = {
  */
 export async function buildPdf(pages: PdfPageInput[], opts: PdfOptions): Promise<Uint8Array> {
   if (pages.length === 0) throw new Error('Add at least one page first.');
-  const pdf = await PDFDocument.create();
-  pdf.setCreator('ScanSend');
-  pdf.setProducer('ScanSend (open source)');
+  const pdf = await PDFDocument.create({ updateMetadata: false });
+  pdf.setCreator('Scanvelope');
+  pdf.setProducer('Scanvelope (open source)');
   if (opts.title) pdf.setTitle(opts.title);
   if (opts.author) pdf.setAuthor(opts.author);
   pdf.setCreationDate(new Date());

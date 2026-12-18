@@ -1,4 +1,4 @@
-# ScanSend
+# Scanvelope
 
 Scan any paper document with your phone, get a clean **watermark-free PDF** with a sensible file name, and send it to an email address or WhatsApp straight from the same screen.
 
@@ -19,7 +19,7 @@ Built for a very specific, very common moment: a professor signs your recommenda
 
 ### Why a share sheet and not a "send" button?
 
-Browsers cannot silently send email, and `mailto:` links cannot carry attachments. The Web Share API (`navigator.share({ files })`) is the only standards-based way to hand a real file to Gmail or WhatsApp from a web app. It is supported on Android Chrome and iOS Safari 15+, and requires HTTPS. On browsers without file sharing, ScanSend saves the PDF and opens an email draft so you can attach it.
+Browsers cannot silently send email, and `mailto:` links cannot carry attachments. The Web Share API (`navigator.share({ files })`) is the only standards-based way to hand a real file to Gmail or WhatsApp from a web app. It is supported on Android Chrome and iOS Safari 15+, and requires HTTPS. On browsers without file sharing, Scanvelope saves the PDF and opens an email draft so you can attach it.
 
 ## Run it
 
