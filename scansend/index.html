@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#1f3fd1" />
+  <meta name="description" content="Scan documents with your phone to a clean, watermark-free PDF and share it by email or WhatsApp. Everything stays on your device." />
+  <link rel="icon" type="image/svg+xml" href="/icon.svg" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <title>ScanSend</title>
+</head>
+<body>
+  <header class="bar">
+    <h1>ScanSend</h1>
+    <span class="bar-note">Nothing leaves your phone until you send it</span>
+  </header>
+
+  <main>
+    <!-- 1. Pages -->
+    <section id="view-pages" class="view">
+      <div id="empty" class="empty">
+        <p class="lede">Scan a signed letter, transcript or form.</p>
+        <p class="sub">Photograph the page on a flat surface. You can straighten the corners next.</p>
+      </div>
+      <ol id="page-list" class="page-list" aria-label="Scanned pages"></ol>
+      <div class="actions">
+        <label class="btn primary" for="camera-input">Scan page</label>
+        <label class="btn" for="gallery-input">Choose from gallery</label>
+        <button id="to-export" class="btn solid" disabled>Make PDF</button>
+      </div>
+      <input id="camera-input" type="file" accept="image/*" capture="environment" hidden />
+      <input id="gallery-input" type="file" accept="image/*" multiple hidden />
+    </section>
+
+    <!-- 2. Edit -->
+    <section id="view-edit" class="view" hidden>
+      <div class="tabs" role="tablist">
+        <button id="tab-crop" role="tab" aria-selected="true" class="tab active">Corners</button>
+        <button id="tab-preview" role="tab" aria-selected="false" class="tab">Result</button>
+      </div>
+      <div id="stage" class="stage"><canvas id="canvas"></canvas></div>
+      <p id="edit-hint" class="hint">Drag each corner onto the page corner.</p>
+      <div id="filters" class="chips" role="radiogroup" aria-label="Filter"></div>
+      <div class="actions">
+        <button id="rotate" class="btn">Rotate</button>
+        <button id="delete-page" class="btn danger">Delete</button>
+        <button id="edit-done" class="btn solid">Done</button>
+      </div>
+    </section>
+
+    <!-- 3. Export -->
+    <section id="view-export" class="view" hidden>
+      <div class="field">
+        <label for="doc-type">Document</label>
+        <select id="doc-type"></select>
+      </div>
+      <div class="field">
+        <label for="subject">Name or university <span class="opt">optional</span></label>
+        <input id="subject" type="text" placeholder="Rice University" autocomplete="off" />
+      </div>
+      <div class="field">
+        <label for="filename">File name</label>
+        <input id="filename" type="text" class="mono" spellcheck="false" autocomplete="off" />
+      </div>
+      <div class="field">
+        <label for="email">Send to</label>
+        <input id="email" type="email" inputmode="email" list="saved-recipients" placeholder="professor@university.edu" autocomplete="off" />
+        <datalist id="saved-recipients"></datalist>
+      </div>
+      <div class="field">
+        <label for="message">Message</label>
+        <textarea id="message" rows="4"></textarea>
+      </div>
+      <div class="field row">
+        <div>
+          <label for="page-size">Page size</label>
+          <select id="page-size">
+            <option value="a4">A4</option>
+            <option value="letter">US Letter</option>
+            <option value="fit">Match scan</option>
+          </select>
+        </div>
+        <div>
+          <label for="sender">Your name</label>
+          <input id="sender" type="text" autocomplete="name" />
+        </div>
+      </div>
+      <p id="export-summary" class="hint"></p>
+      <div class="actions stack">
+        <button id="share" class="btn primary">Share PDF</button>
+        <button id="email-draft" class="btn">Email draft</button>
+        <button id="download" class="btn">Save to phone</button>
+        <button id="back-pages" class="btn ghost">Back to pages</button>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>
