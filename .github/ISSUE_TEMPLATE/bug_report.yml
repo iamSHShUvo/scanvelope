@@ -1,0 +1,50 @@
+name: Bug report
+description: Report a problem with Scanvelope
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: Describe the problem and what you expected to happen.
+    validations:
+      required: true
+  - type: input
+    id: phone
+    attributes:
+      label: Phone model
+      placeholder: e.g. Pixel 8, iPhone 15
+    validations:
+      required: true
+  - type: input
+    id: os
+    attributes:
+      label: OS version
+      placeholder: e.g. Android 15, iOS 18
+    validations:
+      required: true
+  - type: input
+    id: browser
+    attributes:
+      label: Browser
+      placeholder: e.g. Chrome 131, Safari 18
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: List the steps that reproduce the problem.
+    validations:
+      required: true
+  - type: dropdown
+    id: share_sheet
+    attributes:
+      label: Did the Share button open the share sheet?
+      options:
+        - Yes
+        - No
+        - Not tested
+    validations:
+      required: true
