@@ -11,29 +11,68 @@
 </head>
 <body>
   <header class="bar">
-    <h1>Scanvelope</h1>
-    <span class="bar-note">Nothing leaves your phone until you send it</span>
+    <a class="brand" href="/" aria-label="Scanvelope home">
+      <img src="/icon.svg" width="38" height="38" alt="" />
+      <span class="brand-copy">
+        <strong>Scanvelope</strong>
+        <span>Document scanner</span>
+      </span>
+    </a>
+    <div class="privacy-pill" aria-label="Privacy-first: scans stay on this device">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 19 6v5c0 4.7-2.9 8.3-7 10-4.1-1.7-7-5.3-7-10V6l7-3Z"/><path d="m9 12 2 2 4-4"/></svg>
+      <span>Private by design</span>
+    </div>
   </header>
 
   <main>
     <!-- 1. Pages -->
-    <section id="view-pages" class="view">
+    <section id="view-pages" class="view view-pages">
+      <div class="view-heading">
+        <p class="step-label">STEP 1 <span>·</span> CAPTURE</p>
+        <h2>Build your scan</h2>
+        <p class="sub">Capture pages in any order. You can arrange them before creating your PDF.</p>
+      </div>
       <div id="empty" class="empty">
-        <p class="lede">Scan a signed letter, transcript or form.</p>
-        <p class="sub">Photograph the page on a flat surface. You can straighten the corners next.</p>
+        <div class="empty-art" aria-hidden="true">
+          <svg viewBox="0 0 120 120">
+            <rect x="28" y="12" width="64" height="88" rx="10" />
+            <path d="M43 37h34M43 49h34M43 61h22" />
+            <path d="m44 79 9 8 20-20" />
+            <circle cx="91" cy="90" r="16" />
+            <path d="M91 82v16M83 90h16" />
+          </svg>
+        </div>
+        <div class="empty-copy">
+          <p class="eyebrow">READY WHEN YOU ARE</p>
+          <p class="lede">Turn paper into a polished PDF.</p>
+          <p class="sub">Take a photo or choose images from your device. Your pages stay right here in your browser.</p>
+        </div>
+      </div>
+      <div id="list-heading" class="list-heading" hidden>
+        <h3>Your pages</h3>
+        <span id="page-count" class="page-count" aria-live="polite"></span>
       </div>
       <ol id="page-list" class="page-list" aria-label="Scanned pages"></ol>
       <div class="actions">
-        <label class="btn primary" for="camera-input">Scan page</label>
-        <label class="btn" for="gallery-input">Choose from gallery</label>
+        <button id="scan-page" class="btn primary" type="button">Scan page</button>
+        <button id="choose-gallery" class="btn" type="button">Choose from gallery</button>
         <button id="to-export" class="btn solid" disabled>Make PDF</button>
       </div>
+      <p class="privacy-note">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10V7a5 5 0 0 1 10 0v3M5 10h14v11H5z"/><path d="M12 14v3"/></svg>
+        Photos are processed on this device and never uploaded.
+      </p>
       <input id="camera-input" type="file" accept="image/*" capture="environment" hidden />
       <input id="gallery-input" type="file" accept="image/*" multiple hidden />
     </section>
 
     <!-- 2. Edit -->
     <section id="view-edit" class="view" hidden>
+      <div class="view-heading compact">
+        <p class="step-label">STEP 2 <span>·</span> REFINE</p>
+        <h2>Adjust your page</h2>
+        <p class="sub">Set the corners, choose a finish, and preview the result.</p>
+      </div>
       <div class="tabs" role="tablist">
         <button id="tab-crop" role="tab" aria-selected="true" class="tab active">Corners</button>
         <button id="tab-preview" role="tab" aria-selected="false" class="tab">Result</button>
@@ -50,6 +89,11 @@
 
     <!-- 3. Export -->
     <section id="view-export" class="view" hidden>
+      <div class="view-heading compact">
+        <p class="step-label">STEP 3 <span>·</span> EXPORT</p>
+        <h2>Prepare your PDF</h2>
+        <p class="sub">Choose a page size and give your document a clear name.</p>
+      </div>
       <div class="field">
         <label for="doc-type">Document</label>
         <select id="doc-type"></select>

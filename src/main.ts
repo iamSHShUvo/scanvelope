@@ -3,6 +3,7 @@ import { registerSW } from 'virtual:pwa-register';
 import { enhance, FILTER_LABELS, type FilterMode } from './core/enhance';
 import { DOC_TYPES, buildFilename, normalizeFilename } from './core/filename';
 import { isValidQuad, outputSize, rotateQuadCW, warpPerspective, type Quad } from './core/geometry';
+import { moveItem } from './core/order';
 import { buildPdf, type PdfPageInput } from './core/pdf';
 import { buildMailto, canShareFile, downloadFile, isValidEmail, sharePdf } from './core/share';
 import { loadSettings, saveSettings, upsertRecipient } from './core/storage';
@@ -95,6 +96,19 @@ async function addFiles(files: FileList | null) {
 }
 
 /* ---------- pages view ---------- */
+function movePage(page: Page, to: number, direction: 'up' | 'down') {
+  const from = pages.indexOf(page);
+  if (from < 0) throw new Error('The page is no longer in this scan.');
+
+  pages = moveItem(pages, from, to);
+  renderList();
+
+  const focusDirection = to === 0 ? 'down' : to === pages.length - 1 ? 'up' : direction;
+  $('page-list')
+    .querySelector<HTMLButtonElement>(`[data-page-id="${page.id}"][data-direction="${focusDirection}"]`)
+    ?.focus();
+}
+
 function renderList() {
   const list = $('page-list');
   list.innerHTML = '';
@@ -102,6 +116,8 @@ function renderList() {
     const li = document.createElement('li');
     li.className = 'page-item';
     const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'page-thumb';
     btn.setAttribute('aria-label', `Edit page ${i + 1}`);
     const img = document.createElement('img');
     img.src = p.thumb;
@@ -109,12 +125,39 @@ function renderList() {
     const num = document.createElement('span');
     num.className = 'num';
     num.textContent = `Page ${i + 1}`;
-    btn.append(img, num);
+    btn.append(img);
     btn.addEventListener('click', () => openEditor(p));
-    li.append(btn);
+
+    const footer = document.createElement('div');
+    footer.className = 'page-item-footer';
+    footer.append(num);
+
+    const controls = document.createElement('div');
+    controls.className = 'page-controls';
+    controls.setAttribute('role', 'group');
+    controls.setAttribute('aria-label', `Reorder page ${i + 1}`);
+    controls.hidden = pages.length < 2;
+    (['up', 'down'] as const).forEach((direction) => {
+      const move = document.createElement('button');
+      move.type = 'button';
+      move.className = 'order-btn';
+      move.dataset.pageId = String(p.id);
+      move.dataset.direction = direction;
+      move.disabled = direction === 'up' ? i === 0 : i === pages.length - 1;
+      move.setAttribute('aria-label', `Move page ${i + 1} ${direction === 'up' ? 'earlier' : 'later'}`);
+      move.title = direction === 'up' ? 'Move page earlier' : 'Move page later';
+      move.textContent = direction === 'up' ? '↑' : '↓';
+      move.addEventListener('click', () => movePage(p, i + (direction === 'up' ? -1 : 1), direction));
+      controls.append(move);
+    });
+
+    footer.append(controls);
+    li.append(btn, footer);
     list.append(li);
   });
   $('empty').hidden = pages.length > 0;
+  $('list-heading').hidden = pages.length === 0;
+  $('page-count').textContent = `${pages.length} ${pages.length === 1 ? 'page' : 'pages'}`;
   $<HTMLButtonElement>('to-export').disabled = pages.length === 0;
 }
 
@@ -126,6 +169,8 @@ $<HTMLInputElement>('gallery-input').addEventListener('change', (e) => {
   const input = e.target as HTMLInputElement;
   void addFiles(input.files).finally(() => (input.value = ''));
 });
+$<HTMLButtonElement>('scan-page').addEventListener('click', () => $<HTMLInputElement>('camera-input').click());
+$<HTMLButtonElement>('choose-gallery').addEventListener('click', () => $<HTMLInputElement>('gallery-input').click());
 
 /* ---------- editor ---------- */
 const cropper = new Cropper(canvas, stage, (q) => {

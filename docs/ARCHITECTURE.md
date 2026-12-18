@@ -61,4 +61,4 @@ Everything runs client-side. There is no backend, no analytics, no network call 
 
 ## Testing
 
-`npm test` covers homography maths, warp correctness, quad validation, lighting normalisation, filename generation and sanitising, mailto and WhatsApp encoding, and PDF structure (page count, orientation, metadata). UI behaviour is checked manually on Android Chrome and iOS Safari; adding Playwright end-to-end tests is a good first contribution.
+`npm test` covers homography maths, warp correctness, quad validation, lighting normalisation, page ordering, filename generation and sanitising, mailto and WhatsApp encoding, and PDF structure (page count, orientation, metadata). UI behaviour is checked manually on Android Chrome and iOS Safari; adding Playwright end-to-end tests is a good first contribution.

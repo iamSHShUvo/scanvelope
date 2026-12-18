@@ -3,30 +3,35 @@
 [![CI](https://github.com/iamSHShUvo/scanvelope/actions/workflows/ci.yml/badge.svg)](https://github.com/iamSHShUvo/scanvelope/actions/workflows/ci.yml)
 [![MIT License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
-Scan paper documents on your phone, create a clean watermark-free PDF, and share it directly from your browser.
+**A private, browser-based document scanner that turns photos into clean, watermark-free PDFs.**
 
-**Live demo:** https://scanvelope.netlify.app
+[Open the live app](https://scanvelope.netlify.app)
 
-## Features
+Scanvelope is an installable progressive web app for scanning paper documents on your phone, refining each page, and creating a polished PDF. No account or upload service is required.
 
-- **No watermark.** Nothing is stamped on your pages.
-- **Private by design.** No server, analytics, or ads. Scans stay in memory and are never uploaded. Only saved recipients and preferences are stored in `localStorage`. The app makes no third-party network requests; sharing or exporting is always initiated by you.
-- **Installable.** It's a PWA: open the URL on your phone, choose *Add to Home Screen*, and it works offline.
-- **Free and open source** under the MIT license.
+## What you can do
 
-## How it works
+- Capture pages with your device camera or import photos from your gallery.
+- Straighten page corners, rotate scans, and preview Document, Color, Gray, or Original finishes.
+- Reorder pages before exporting, so multi-page documents are ready in the right sequence.
+- Create clean PDFs with A4, US Letter, or scan-matched page sizes.
+- Share the PDF with your device's share sheet, save it locally, or prepare an email draft.
+- Install the app on your phone and use it offline after the first visit.
 
-1. **Scan page** opens the phone's native camera (full resolution, autofocus, flash).
-2. **Corners:** drag four handles onto the page corners. The page is perspective-corrected into a flat rectangle.
-3. **Filters:** *Document* (flattens shadows, whitens paper, keeps ink and signatures dark), *Color*, *Gray*, *Original*.
-4. Add more pages, then **Make PDF**: pick a document type, optionally a name or university, and the file name is generated, e.g. `Recommendation-Letter_Rice-University_2026-12-18.pdf`.
-5. **Share PDF** opens the native share sheet with the PDF attached: choose Gmail, WhatsApp, Outlook, Drive, or another installed app.
+## Privacy
 
-### Why a share sheet and not a "send" button?
+Scans are processed in your browser and kept in memory; they are not uploaded or saved by the app. Only preferences and saved recipient addresses are stored in local storage. Scanvelope has no account system, analytics, or ads, and does not contact remote services while scanning. Sharing or exporting happens only when you choose an action.
 
-Browsers cannot silently send email, and `mailto:` links cannot carry attachments. The Web Share API (`navigator.share({ files })`) is the standards-based way to hand a real file to Gmail or WhatsApp from a web app. It is supported on Android Chrome and iOS Safari 15+, and requires HTTPS. On browsers without file sharing, Scanvelope saves the PDF and opens an email draft so you can attach it.
+## Use Scanvelope
 
-## Run it locally
+1. Open the [live app](https://scanvelope.netlify.app) on your phone.
+2. Capture a page or choose an image. Adjust the corners and select a finish.
+3. Add more pages and use the arrow controls to put them in the right order.
+4. Choose **Make PDF**, review the document details, then share or save the file.
+
+For best camera and file-sharing support, use the app over HTTPS in a current version of Chrome or Safari.
+
+## Develop locally
 
 Use Node.js 20 or newer:
 
@@ -38,43 +43,12 @@ npm test
 npm run build
 ```
 
-Camera capture and file sharing need HTTPS on a real phone.
+See [CONTRIBUTING.md](CONTRIBUTING.md) for pull request guidance and [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for implementation details.
 
-## Deploy to Netlify
+## Deployment
 
-1. Connect the GitHub repository `iamSHShUvo/scanvelope` in Netlify.
-2. Set the production branch to `main`.
-3. Netlify reads the build command (`npm run build`) and publish directory (`dist`) from `netlify.toml`. Pull requests receive deploy previews when deploy previews are enabled for the site.
-
-## Project layout
-
-```
-src/
-  core/            Pure, framework-free, unit-tested logic
-    geometry.ts      homography, perspective warp, quad validation
-    enhance.ts       lighting normalisation and scan filters
-    pdf.ts           PDF assembly with pdf-lib (no watermark)
-    filename.ts      file-name generation and sanitising
-    share.ts         Web Share, mailto, WhatsApp, download
-    storage.ts       local settings and saved recipients
-  ui/cropper.ts    Canvas viewer with draggable corner handles
-  main.ts          App state and view wiring
-tests/             Vitest suites for core logic
-docs/ARCHITECTURE.md
-```
-
-More detail on the design decisions is in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
-
-## Known limitations
-
-- Corners are set by hand. Automatic page detection is on the roadmap.
-- Photos are downscaled to 2000 px on the long side (about 200 dpi on A4) to keep memory use safe on phones.
-- Very long scans (20+ pages) can strain low-memory phones; split them into several PDFs.
-
-## Contributing
-
-See [CONTRIBUTING.md](CONTRIBUTING.md) for setup and contribution guidelines. Issues and pull requests are welcome.
+The production site is hosted on Netlify. Connect this repository in Netlify and use the `main` branch; the build command (`npm run build`) and publish directory (`dist`) are configured in `netlify.toml`. Pull requests receive deploy previews when enabled for the site.
 
 ## License
 
-MIT. See [LICENSE](LICENSE).
+Scanvelope is open source under the [MIT License](LICENSE).
