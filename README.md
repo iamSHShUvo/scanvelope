@@ -5,7 +5,7 @@
 
 Scan paper documents on your phone, create a clean watermark-free PDF, and share it directly from your browser.
 
-**Live demo:** Netlify deployment pending.
+**Live demo:** https://scanvelope.netlify.app
 
 ## Features
 
