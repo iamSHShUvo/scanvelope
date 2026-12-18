@@ -1,7 +1,7 @@
 import { defineConfig } from 'vite';
 import { VitePWA } from 'vite-plugin-pwa';
 
-// BASE_PATH lets GitHub Pages serve the app from /<repo-name>/.
+// Netlify serves from the root by default; BASE_PATH remains available for subpath hosting.
 const base = process.env.BASE_PATH ?? '/';
 
 export default defineConfig({
@@ -13,8 +13,8 @@ export default defineConfig({
       registerType: 'autoUpdate',
       includeAssets: ['icon.svg', 'apple-touch-icon.png'],
       manifest: {
-        name: 'ScanSend',
-        short_name: 'ScanSend',
+        name: 'ScanVelope',
+        short_name: 'ScanVelope',
         description: 'Scan documents to clean PDFs and share them instantly.',
         theme_color: '#1f3fd1',
         background_color: '#eef1f5',

@@ -1,81 +1,54 @@
-# ScanSend
+# ScanVelope
 
-Scan any paper document with your phone, get a clean **watermark-free PDF** with a sensible file name, and send it to an email address or WhatsApp straight from the same screen.
+[![CI](https://github.com/iamSHShUvo/scanvelope/actions/workflows/ci.yml/badge.svg)](https://github.com/iamSHShUvo/scanvelope/actions/workflows/ci.yml)
+[![MIT License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
-Built for a very specific, very common moment: a professor signs your recommendation letter, you scan it on the spot, and they can upload the PDF to the university portal minutes later.
+**A private, browser-based document scanner that turns photos into clean, watermark-free PDFs.**
 
-- **No watermark.** Nothing is stamped on your pages. Ever.
-- **Private by design.** There is no server. Photos are processed in your browser and never uploaded anywhere. Only a small settings file (saved recipients, preferred page size) is kept in `localStorage`.
-- **Installable.** It's a PWA: open the URL on your phone, choose *Add to Home Screen*, and it works offline.
-- **Free and open source** under the MIT license.
+[Open the live app](https://scanvelope.netlify.app)
 
-## How it works
+ScanVelope is an installable progressive web app for scanning paper documents on your phone, refining each page, and creating a polished PDF. No account or upload service is required.
 
-1. **Scan page** opens the phone's native camera (full resolution, autofocus, flash).
-2. **Corners:** drag four handles onto the page corners. The page is perspective-corrected into a flat rectangle.
-3. **Filters:** *Document* (flattens shadows, whitens paper, keeps ink and signatures dark), *Color*, *Gray*, *Original*.
-4. Add more pages, then **Make PDF**: pick a document type, optionally a name or university, and the file name is generated, e.g. `Recommendation-Letter_Rice-University_2026-12-18.pdf`.
-5. **Share PDF** opens the native share sheet with the PDF *attached*: choose Gmail, WhatsApp, Outlook, Drive, anything installed.
+## What you can do
 
-### Why a share sheet and not a "send" button?
+- Capture pages with your device camera or import photos from your gallery.
+- Straighten and rotate pages, auto-enhance paper color, then fine-tune brightness, contrast, and color. Document, Color, Gray, and Original finishes are also available.
+- Reorder pages before exporting, so multi-page documents are ready in the right sequence.
+- Create clean PDFs with A4, US Letter, or scan-matched page sizes.
+- Share the PDF with your device's share sheet, save it locally, or prepare an email draft.
+- Install the app on your phone and use it offline after the first visit.
 
-Browsers cannot silently send email, and `mailto:` links cannot carry attachments. The Web Share API (`navigator.share({ files })`) is the only standards-based way to hand a real file to Gmail or WhatsApp from a web app. It is supported on Android Chrome and iOS Safari 15+, and requires HTTPS. On browsers without file sharing, ScanSend saves the PDF and opens an email draft so you can attach it.
+## Privacy
 
-## Run it
+Scans are processed in your browser and kept in memory; they are not uploaded or saved by the app. Only preferences and saved recipient addresses are stored in local storage. ScanVelope has no account system, analytics, or ads, and does not contact remote services while scanning. Sharing or exporting happens only when you choose an action.
+
+## Use ScanVelope
+
+1. Open the [live app](https://scanvelope.netlify.app) on your phone.
+2. Capture a page or choose an image. Adjust the corners, choose a finish, and fine-tune the result if needed.
+3. Add more pages and use the arrow controls to put them in the right order.
+4. Choose **Make PDF**, review the document details, then share or save the file.
+
+For best camera and file-sharing support, use the app over HTTPS in a current version of Chrome or Safari.
+
+## Develop locally
+
+Use Node.js 20 or newer:
 
 ```bash
 npm install
-npm run dev        # http://localhost:5173 (also reachable from your phone on the same Wi-Fi)
-npm test           # unit tests
-npm run build      # production build in dist/
+npm run dev
+npm run typecheck
+npm test
+npm run build
 ```
 
-Camera capture and file sharing need HTTPS on a real phone. The easiest way is to deploy to GitHub Pages (below).
+See [CONTRIBUTING.md](CONTRIBUTING.md) for pull request guidance and [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for implementation details.
 
-## Deploy to GitHub Pages
+## Deployment
 
-1. Push this repo to GitHub (default branch `main`).
-2. In the repo: **Settings → Pages → Build and deployment → Source: GitHub Actions**.
-3. The included workflow (`.github/workflows/deploy.yml`) type-checks, tests, builds and publishes on every push to `main`. Your app will be at `https://<user>.github.io/<repo>/`.
-4. Open that URL on your phone and **Add to Home Screen**.
-
-## Project layout
-
-```
-src/
-  core/            Pure, framework-free, unit-tested logic
-    geometry.ts      homography, perspective warp, quad validation
-    enhance.ts       lighting normalisation and scan filters
-    pdf.ts           PDF assembly with pdf-lib (no watermark)
-    filename.ts      file-name generation and sanitising
-    share.ts         Web Share, mailto, WhatsApp, download
-    storage.ts       local settings and saved recipients
-  ui/cropper.ts    Canvas viewer with draggable corner handles
-  main.ts          App state and view wiring
-tests/             Vitest suites for everything in core/
-docs/ARCHITECTURE.md
-```
-
-More detail on the design decisions is in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
-
-## Known limitations
-
-- Corners are set by hand. Automatic page detection is on the roadmap (see below).
-- Photos are downscaled to 2000 px on the long side (about 200 dpi on A4) to keep memory use safe on phones.
-- Very long scans (20+ pages) can strain low-memory phones; split them into several PDFs.
-
-## Roadmap
-
-- Automatic page-edge detection (OpenCV.js, lazy-loaded)
-- Live camera viewfinder with edge overlay
-- Optional OCR so the PDF is searchable (Tesseract.js, on-device)
-- Page reordering by drag and drop
-- Optional PDF compression target (e.g. "under 1 MB" for strict portals)
-
-## Contributing
-
-Issues and pull requests are welcome. Please run `npm run typecheck && npm test` before opening a PR, and add tests for any change in `src/core/`.
+The production site is hosted on Netlify. Connect this repository in Netlify and use the `main` branch; the build command (`npm run build`) and publish directory (`dist`) are configured in `netlify.toml`. Pull requests receive deploy previews when enabled for the site.
 
 ## License
 
-MIT. See [LICENSE](LICENSE).
+ScanVelope is open source under the [MIT License](LICENSE).

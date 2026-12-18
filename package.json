@@ -1,5 +1,5 @@
 {
-  "name": "scansend",
+  "name": "scanvelope",
   "version": "0.1.0",
   "description": "Privacy-first document scanner PWA: scan with your phone camera, get a clean watermark-free PDF, share it to email or WhatsApp.",
   "license": "MIT",

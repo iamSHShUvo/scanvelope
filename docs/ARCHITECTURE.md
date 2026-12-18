@@ -53,12 +53,14 @@ Everything runs client-side. There is no backend, no analytics, no network call 
 
 **ADR-8: Page memory budget.** Each page keeps a 2000 px source canvas (about 16 MB RGBA). Pages are re-rendered on demand so crop and filter edits are lossless.
 
+**ADR-9: "Enhanced" corrects paper color per channel.** A smoothed per-channel paper estimate neutralizes color casts and uneven lighting while keeping colored marks. Brightness, contrast, and saturation adjustments are applied to the rendered page in memory and are included in both the preview and exported PDF.
+
 ## Security and privacy
 
 - No third-party requests at runtime. No telemetry.
 - `localStorage` stores only saved email addresses, preferred page size and sender name. Scans are held in memory and discarded when the tab closes.
-- PDF metadata contains title, optional author, creator `ScanSend` and creation time. No location or device data.
+- PDF metadata contains title, optional author, creator `ScanVelope` and creation time. No location or device data.
 
 ## Testing
 
-`npm test` covers homography maths, warp correctness, quad validation, lighting normalisation, filename generation and sanitising, mailto and WhatsApp encoding, and PDF structure (page count, orientation, metadata). UI behaviour is checked manually on Android Chrome and iOS Safari; adding Playwright end-to-end tests is a good first contribution.
+`npm test` covers homography maths, warp correctness, quad validation, lighting normalisation, page ordering, filename generation and sanitising, mailto and WhatsApp encoding, and PDF structure (page count, orientation, metadata). UI behaviour is checked manually on Android Chrome and iOS Safari; adding Playwright end-to-end tests is a good first contribution.

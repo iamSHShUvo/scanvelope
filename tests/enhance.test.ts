@@ -32,4 +32,49 @@ describe('enhance(document)', () => {
     enhance(before, 'original');
     expect(Array.from(before.data)).toEqual(Array.from(copy));
   });
+
+  it('auto-enhances tinted paper while retaining colored marks', () => {
+    const width = 32;
+    const height = 32;
+    const data = new Uint8ClampedArray(width * height * 4);
+    for (let y = 0; y < height; y++) {
+      for (let x = 0; x < width; x++) {
+        const i = (y * width + x) * 4;
+        const isMark = x > 12 && x < 20 && y > 12 && y < 20;
+        data[i] = isMark ? 180 : 220;
+        data[i + 1] = isMark ? 50 : 210;
+        data[i + 2] = isMark ? 45 : 190;
+        data[i + 3] = 255;
+      }
+    }
+
+    const img = enhance({ data, width, height }, 'enhanced');
+    const paper = (5 * width + 5) * 4;
+    const mark = (16 * width + 16) * 4;
+    expect(img.data[paper]).toBeGreaterThan(245);
+    expect(img.data[paper + 1]).toBeGreaterThan(245);
+    expect(img.data[paper + 2]).toBeGreaterThan(245);
+    expect(img.data[mark]).toBeGreaterThan(img.data[mark + 1] + 100);
+  });
+
+  it('applies brightness and saturation adjustments', () => {
+    const createPixel = (): Raster => ({
+      data: new Uint8ClampedArray([100, 140, 180, 255]),
+      width: 1,
+      height: 1
+    });
+
+    const bright = enhance(createPixel(), 'original', { brightness: 10, contrast: 100, saturation: 100 });
+    expect(bright.data[0]).toBeGreaterThan(100);
+
+    const monochrome = enhance(createPixel(), 'original', { brightness: 0, contrast: 100, saturation: 0 });
+    expect(monochrome.data[0]).toBe(monochrome.data[1]);
+    expect(monochrome.data[1]).toBe(monochrome.data[2]);
+  });
+
+  it('rejects adjustments outside the supported slider ranges', () => {
+    expect(() => enhance(shadedPage(), 'original', { brightness: 41, contrast: 100, saturation: 100 })).toThrow(
+      RangeError
+    );
+  });
 });

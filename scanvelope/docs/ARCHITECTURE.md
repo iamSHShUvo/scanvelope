@@ -57,7 +57,7 @@ Everything runs client-side. There is no backend, no analytics, no network call 
 
 - No third-party requests at runtime. No telemetry.
 - `localStorage` stores only saved email addresses, preferred page size and sender name. Scans are held in memory and discarded when the tab closes.
-- PDF metadata contains title, optional author, creator `ScanSend` and creation time. No location or device data.
+- PDF metadata contains title, optional author, creator `ScanVelope` and creation time. No location or device data.
 
 ## Testing
 
