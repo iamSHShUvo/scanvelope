@@ -12,7 +12,7 @@ Scanvelope is an installable progressive web app for scanning paper documents on
 ## What you can do
 
 - Capture pages with your device camera or import photos from your gallery.
-- Straighten page corners, rotate scans, and preview Document, Color, Gray, or Original finishes.
+- Straighten and rotate pages, auto-enhance paper color, then fine-tune brightness, contrast, and color. Document, Color, Gray, and Original finishes are also available.
 - Reorder pages before exporting, so multi-page documents are ready in the right sequence.
 - Create clean PDFs with A4, US Letter, or scan-matched page sizes.
 - Share the PDF with your device's share sheet, save it locally, or prepare an email draft.
@@ -25,7 +25,7 @@ Scans are processed in your browser and kept in memory; they are not uploaded or
 ## Use Scanvelope
 
 1. Open the [live app](https://scanvelope.netlify.app) on your phone.
-2. Capture a page or choose an image. Adjust the corners and select a finish.
+2. Capture a page or choose an image. Adjust the corners, choose a finish, and fine-tune the result if needed.
 3. Add more pages and use the arrow controls to put them in the right order.
 4. Choose **Make PDF**, review the document details, then share or save the file.
 

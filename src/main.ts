@@ -1,6 +1,12 @@
 import './styles.css';
 import { registerSW } from 'virtual:pwa-register';
-import { enhance, FILTER_LABELS, type FilterMode } from './core/enhance';
+import {
+  DEFAULT_COLOR_ADJUSTMENTS,
+  enhance,
+  FILTER_LABELS,
+  type ColorAdjustments,
+  type FilterMode
+} from './core/enhance';
 import { DOC_TYPES, buildFilename, normalizeFilename } from './core/filename';
 import { isValidQuad, outputSize, rotateQuadCW, warpPerspective, type Quad } from './core/geometry';
 import { moveItem } from './core/order';
@@ -17,6 +23,7 @@ interface Page {
   source: HTMLCanvasElement; // downscaled original photo
   quad: Quad; // normalized corners
   filter: FilterMode;
+  adjustments: ColorAdjustments;
   thumb: string; // data URL of the processed result
 }
 const MAX_SOURCE_SIDE = 2000; // keeps ~16 MB per page in memory on phones
@@ -65,7 +72,7 @@ function renderPage(p: Page, maxSide = OUTPUT_SIDE): HTMLCanvasElement {
   const src = p.source.getContext('2d')!.getImageData(0, 0, sw, sh);
   const px = p.quad.map((q) => ({ x: q.x * (sw - 1), y: q.y * (sh - 1) })) as Quad;
   const { width, height } = outputSize(px, maxSide);
-  const out = enhance(warpPerspective(src, px, width, height), p.filter);
+  const out = enhance(warpPerspective(src, px, width, height), p.filter, p.adjustments);
   const c = document.createElement('canvas');
   c.width = width;
   c.height = height;
@@ -82,7 +89,14 @@ async function addFiles(files: FileList | null) {
   let last: Page | null = null;
   for (const f of Array.from(files)) {
     try {
-      const page: Page = { id: nextId++, source: await loadPhoto(f), quad: defaultQuad(), filter: 'document', thumb: '' };
+      const page: Page = {
+        id: nextId++,
+        source: await loadPhoto(f),
+        quad: defaultQuad(),
+        filter: 'enhanced',
+        adjustments: { ...DEFAULT_COLOR_ADJUSTMENTS },
+        thumb: ''
+      };
       updateThumb(page);
       pages.push(page);
       last = page;
@@ -183,6 +197,7 @@ function openEditor(p: Page) {
   show('edit');
   setEditorMode('crop');
   renderFilters();
+  syncAdjustmentControls();
 }
 
 function setEditorMode(mode: 'crop' | 'preview') {
@@ -194,6 +209,7 @@ function setEditorMode(mode: 'crop' | 'preview') {
   $('tab-preview').classList.toggle('active', !crop);
   $('tab-preview').setAttribute('aria-selected', String(!crop));
   $('edit-hint').textContent = crop ? 'Drag each corner onto the page corner.' : 'This is what will be saved to the PDF.';
+  $('adjustments').hidden = crop;
   if (crop) {
     cropper.show(current.source, current.quad, 'crop');
   } else if (isValidQuad(current.quad)) {
@@ -203,6 +219,45 @@ function setEditorMode(mode: 'crop' | 'preview') {
     setEditorMode('crop');
   }
 }
+
+const brightnessInput = $<HTMLInputElement>('brightness');
+const contrastInput = $<HTMLInputElement>('contrast');
+const saturationInput = $<HTMLInputElement>('saturation');
+
+function syncAdjustmentControls() {
+  if (!current) return;
+  const { brightness, contrast, saturation } = current.adjustments;
+  brightnessInput.value = String(brightness);
+  contrastInput.value = String(contrast);
+  saturationInput.value = String(saturation);
+  $('brightness-value').textContent = `${brightness > 0 ? '+' : ''}${brightness}`;
+  $('contrast-value').textContent = `${contrast}%`;
+  $('saturation-value').textContent = `${saturation}%`;
+}
+
+function updateAdjustments() {
+  if (!current) return;
+  current.adjustments = {
+    brightness: Number(brightnessInput.value),
+    contrast: Number(contrastInput.value),
+    saturation: Number(saturationInput.value)
+  };
+  syncAdjustmentControls();
+  setEditorMode('preview');
+}
+
+[brightnessInput, contrastInput, saturationInput].forEach((input) =>
+  input.addEventListener('input', updateAdjustments)
+);
+
+$('auto-enhance').addEventListener('click', () => {
+  if (!current) return;
+  current.filter = 'enhanced';
+  current.adjustments = { ...DEFAULT_COLOR_ADJUSTMENTS };
+  renderFilters();
+  syncAdjustmentControls();
+  setEditorMode('preview');
+});
 
 function renderFilters() {
   const box = $('filters');

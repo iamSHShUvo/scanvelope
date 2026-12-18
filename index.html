@@ -80,6 +80,27 @@
       <div id="stage" class="stage"><canvas id="canvas"></canvas></div>
       <p id="edit-hint" class="hint">Drag each corner onto the page corner.</p>
       <div id="filters" class="chips" role="radiogroup" aria-label="Filter"></div>
+      <div id="adjustments" class="adjustment-panel" hidden>
+        <div class="adjustment-heading">
+          <div>
+            <p class="eyebrow">COLOR &amp; TONE</p>
+            <h3>Fine-tune your scan</h3>
+          </div>
+          <button id="auto-enhance" class="btn ghost" type="button">Auto enhance</button>
+        </div>
+        <label class="slider-field" for="brightness">
+          <span>Brightness <output id="brightness-value" for="brightness">0</output></span>
+          <input id="brightness" type="range" min="-40" max="40" value="0" />
+        </label>
+        <label class="slider-field" for="contrast">
+          <span>Contrast <output id="contrast-value" for="contrast">100%</output></span>
+          <input id="contrast" type="range" min="50" max="150" value="100" />
+        </label>
+        <label class="slider-field" for="saturation">
+          <span>Color <output id="saturation-value" for="saturation">100%</output></span>
+          <input id="saturation" type="range" min="0" max="200" value="100" />
+        </label>
+      </div>
       <div class="actions">
         <button id="rotate" class="btn">Rotate</button>
         <button id="delete-page" class="btn danger">Delete</button>

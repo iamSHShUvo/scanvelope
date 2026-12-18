@@ -301,6 +301,30 @@ main { width: min(100% - 48px, 1040px); margin: 0 auto; padding: 40px 0 64px; }
 }
 .chip[aria-checked="true"] { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); font-weight: 700; }
 
+.adjustment-panel {
+  margin: 10px 0 18px;
+  padding: 18px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--panel);
+}
+.adjustment-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
+.adjustment-heading .eyebrow { margin-bottom: 4px; }
+.adjustment-heading h3 { margin: 0; font-size: 16px; }
+.adjustment-heading .btn { min-height: 40px; padding: 0 12px; font-size: 13px; }
+.slider-field { display: block; margin-top: 12px; color: var(--ink); font-size: 14px; font-weight: 600; }
+.slider-field > span { display: flex; justify-content: space-between; gap: 12px; }
+.slider-field output { color: var(--muted); font-variant-numeric: tabular-nums; font-weight: 500; }
+.slider-field input[type="range"] {
+  min-height: 24px;
+  margin: 7px 0 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  accent-color: var(--accent);
+}
+
 .field { margin-bottom: 16px; }
 .field.row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
 .field label { display: block; margin: 0 0 6px; font-size: 13px; font-weight: 650; }

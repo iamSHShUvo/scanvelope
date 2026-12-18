@@ -53,6 +53,8 @@ Everything runs client-side. There is no backend, no analytics, no network call 
 
 **ADR-8: Page memory budget.** Each page keeps a 2000 px source canvas (about 16 MB RGBA). Pages are re-rendered on demand so crop and filter edits are lossless.
 
+**ADR-9: "Enhanced" corrects paper color per channel.** A smoothed per-channel paper estimate neutralizes color casts and uneven lighting while keeping colored marks. Brightness, contrast, and saturation adjustments are applied to the rendered page in memory and are included in both the preview and exported PDF.
+
 ## Security and privacy
 
 - No third-party requests at runtime. No telemetry.
