@@ -13,8 +13,8 @@ export default defineConfig({
       registerType: 'autoUpdate',
       includeAssets: ['icon.svg', 'apple-touch-icon.png'],
       manifest: {
-        name: 'Scanvelope',
-        short_name: 'Scanvelope',
+        name: 'ScanVelope',
+        short_name: 'ScanVelope',
         description: 'Scan documents to clean PDFs and share them instantly.',
         theme_color: '#1f3fd1',
         background_color: '#eef1f5',

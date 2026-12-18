@@ -6,7 +6,7 @@ describe('settings storage', () => {
     vi.unstubAllGlobals();
   });
 
-  it('stores and loads settings with the Scanvelope key', () => {
+  it('stores and loads settings with the ScanVelope key', () => {
     const values = new Map<string, string>();
     vi.stubGlobal('localStorage', {
       getItem: (key: string) => values.get(key) ?? null,

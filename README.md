@@ -1,4 +1,4 @@
-# Scanvelope
+# ScanVelope
 
 [![CI](https://github.com/iamSHShUvo/scanvelope/actions/workflows/ci.yml/badge.svg)](https://github.com/iamSHShUvo/scanvelope/actions/workflows/ci.yml)
 [![MIT License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
@@ -7,7 +7,7 @@
 
 [Open the live app](https://scanvelope.netlify.app)
 
-Scanvelope is an installable progressive web app for scanning paper documents on your phone, refining each page, and creating a polished PDF. No account or upload service is required.
+ScanVelope is an installable progressive web app for scanning paper documents on your phone, refining each page, and creating a polished PDF. No account or upload service is required.
 
 ## What you can do
 
@@ -20,9 +20,9 @@ Scanvelope is an installable progressive web app for scanning paper documents on
 
 ## Privacy
 
-Scans are processed in your browser and kept in memory; they are not uploaded or saved by the app. Only preferences and saved recipient addresses are stored in local storage. Scanvelope has no account system, analytics, or ads, and does not contact remote services while scanning. Sharing or exporting happens only when you choose an action.
+Scans are processed in your browser and kept in memory; they are not uploaded or saved by the app. Only preferences and saved recipient addresses are stored in local storage. ScanVelope has no account system, analytics, or ads, and does not contact remote services while scanning. Sharing or exporting happens only when you choose an action.
 
-## Use Scanvelope
+## Use ScanVelope
 
 1. Open the [live app](https://scanvelope.netlify.app) on your phone.
 2. Capture a page or choose an image. Adjust the corners, choose a finish, and fine-tune the result if needed.
@@ -51,4 +51,4 @@ The production site is hosted on Netlify. Connect this repository in Netlify and
 
 ## License
 
-Scanvelope is open source under the [MIT License](LICENSE).
+ScanVelope is open source under the [MIT License](LICENSE).

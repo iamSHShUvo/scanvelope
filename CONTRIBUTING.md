@@ -1,6 +1,6 @@
 # Contributing
 
-Thanks for helping improve Scanvelope.
+Thanks for helping improve ScanVelope.
 
 ## Setup
 

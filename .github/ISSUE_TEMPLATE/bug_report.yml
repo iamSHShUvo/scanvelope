@@ -1,5 +1,5 @@
 name: Bug report
-description: Report a problem with Scanvelope
+description: Report a problem with ScanVelope
 title: "[Bug]: "
 labels: ["bug"]
 body:
